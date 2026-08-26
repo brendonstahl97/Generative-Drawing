@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "uglify-js": "^3.19.3"
+  },
+  "scripts": {
+    "build": "node cli-compiler/index.js ./public -o ./dist/index.html"
+  }
+}
