@@ -1,8 +1,8 @@
 class VectorField {
-  constructor() {
-    this.interval = 30;
-    this.cols = floor((4 * windowWidth) / this.interval);
-    this.rows = floor((4 * windowHeight) / this.interval);
+  constructor(canvas) {
+    this.interval = config.vectorInterval;
+    this.cols = floor(canvas.width / this.interval);
+    this.rows = floor(canvas.height / this.interval);
 
     this.step = 0.1;
     this.zOffset = 0;
@@ -10,8 +10,8 @@ class VectorField {
   }
 
   createField(draw_vectors = false) {
-    noiseSeed(random(-100, 100))
-    
+    noiseSeed(random(-100, 100));
+
     var xOffset = 0;
 
     for (let x = 0; x < this.cols; x++) {

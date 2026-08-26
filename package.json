@@ -1,7 +1,4 @@
 {
-  "dependencies": {
-    "express": "^5.2.1"
-  },
   "devDependencies": {
     "uglify-js": "^3.19.3"
   },

@@ -1,20 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generative Drawing</title>
+  </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-
-<body>
-
+  <body>
     <script src="p5.min.js"></script>
+    <script id="config" type="application/json">
+      {
+        "drawVectors": false,
+        "timeResetMinutes": 0.33,
+        "canvasSizeMultiplier": 4,
+        "vectorInterval": 30,
+        "particleSpawnRate": 20,
+        "particleSpawnLimit": 5000,
+        "particleAlpha": 20,
+        "particleMaxVelocity": 15,
+        "particleRadius": 3,
+        "particleLifespan": 5
+      }
+    </script>
     <script src="vectorField.js"></script>
     <script src="particle.js"></script>
     <script src="particleSystem.js"></script>
     <script src="sketch.js"></script>
-
-</body>
-
+  </body>
 </html>

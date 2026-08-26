@@ -1,6 +1,4 @@
-// Config Vars
-var draw_vectors = false;
-var timeResetMin = 0.33;
+var config = JSON.parse(document.getElementById("config").textContent);
 
 var wind;
 var ps;
@@ -21,10 +19,13 @@ var colorLerpSpeed = 0.002;
 var lerpSpeed = 0.03;
 
 function setup() {
-  canvas = createCanvas(4 * windowWidth, 4 * windowHeight);
+  canvas = createCanvas(
+    config.canvasSizeMultiplier * windowWidth,
+    config.canvasSizeMultiplier * windowHeight,
+  );
   canvas.position(0, 0, "fixed");
   frameRate(60);
-  timeFrames = timeResetMin * 3600;
+  timeFrames = config.timeResetMinutes * 3600;
   reset();
 
   noStroke();
@@ -40,7 +41,6 @@ function draw() {
   time++;
 
   if (time > timeFrames) {
-    // time = 0;
     if (isClear != true) {
       wipe();
     } else {
@@ -50,30 +50,24 @@ function draw() {
 }
 
 function reset() {
-  if (ps != null) {
-    ps.particles.forEach((particle) => {
-      particle = null;
-    });
-    ps = null;
-  }
-  if (wind != null) {
-    wind = null;
-  }
-
   time = 0;
   wipeCurrentRadius = 1;
   lerpAmt = 0;
   colorAlpha = 0;
   colorLerpAmt = 0;
 
-  ps = new ParticleSystem();
-  wind = new VectorField();
+  if (ps == null) ps = new ParticleSystem();
+  else ps.pickNewColor();
+
+  ps.particles = [];
+
+  if (wind == null) wind = new VectorField(canvas);
 
   background(color(64, 5, 122));
   background(0);
   circleColor = ps.partColor;
 
-  wind.createField(draw_vectors);
+  wind.createField(config.drawVectors);
   isClear = false;
 }
 
@@ -90,8 +84,5 @@ function wipe() {
   lerpAmt += lerpSpeed;
   colorLerpAmt += colorLerpSpeed;
 
-  if (wipeCurrentRadius > windowWidth * 2) {
-    isClear = true;
-    console.log("Fully Clear");
-  }
+  if (wipeCurrentRadius > windowWidth * 2) isClear = true;
 }

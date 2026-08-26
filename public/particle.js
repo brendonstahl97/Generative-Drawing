@@ -3,17 +3,17 @@ class Particle {
     this.acceleration = createVector(0, -0.01);
     this.velocity = createVector(random(-0.5, 0.5), random(-0.5, 0.5));
     this.pos = locationVect.copy();
-    this.maxVel = 15;
-    this.radius = 1;
+    this.maxVel = config.particleMaxVelocity;
+    this.radius = config.particleRadius;
     this.partColor = partColor;
     this.forceMultiplier = random(0.005, 0.001);
-    this.decayRate = 1.5;
+    this.lifespan = config.particleLifespan * 60
   }
 
   update() {
+    this.lifespan -= 1
     this.velocity.add(this.acceleration);
     this.pos.add(this.velocity);
-    this.lifespan -= this.decayRate;
     this.velocity.limit(this.maxVel);
   }
 

@@ -1,13 +1,18 @@
 class ParticleSystem {
   constructor() {
     this.particles = [];
-    this.spawnRate = 20;
-    this.particleLimit = 5000;
+    this.spawnRate = config.particleSpawnRate;
+    this.particleLimit = config.particleSpawnLimit;
     this.pickNewColor();
   }
 
   pickNewColor() {
-    this.partColor = color(random(255), random(255), random(255), 20);
+    this.partColor = color(
+      random(255),
+      random(255),
+      random(255),
+      config.particleAlpha,
+    );
   }
 
   addParticle() {
